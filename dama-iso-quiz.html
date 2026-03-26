@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DAMA practice — Ch. 1 (ISO, DMBOK/DAMA, goals, DM strategy, strategic alignment, stakeholder commitment, standards, disciplines, DMBOK KA, advanced practices, SDLC lifecycle parts, wheel, SMART, ROT causes, data lifecycle, information lifecycle, outsourcing, information management, unique asset, environmental components) study guide &amp; quiz</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f0f3f8;
+      --card: #ffffff;
+      --border: #d1d9e6;
+      --text: #1c2430;
+      --muted: #5a6a7e;
+      --accent: #1a6cb8;
+      --ok: #0f6e45;
+      --bad: #b42318;
+      --study-tint: #e8eef6;
+      --hover-row: rgba(26, 108, 184, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 100vh;
+      max-height: 100vh;
+    }
+    .layout.study-hidden {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .panel {
+      padding: 1.25rem 1.35rem;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    .panel-test {
+      border-right: 1px solid var(--border);
+    }
+    .panel-study {
+      background: var(--study-tint);
+    }
+    .layout.study-hidden .panel-study {
+      display: none;
+    }
+    .panel-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .chapter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 0.35rem;
+    }
+    .study-guide h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+      color: var(--text);
+    }
+    .study-guide h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--accent);
+    }
+    .study-guide ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .study-guide li { margin-bottom: 0.5rem; }
+    .study-guide li:last-child { margin-bottom: 0; }
+    .study-topic + .study-topic {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+        max-height: none;
+      }
+      .panel-test {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    form { max-width: none; margin: 0; }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    legend {
+      font-weight: 600;
+      padding: 0 0.35rem;
+    }
+    .q-num { color: var(--accent); margin-right: 0.35rem; }
+    label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.35rem 0;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    label:hover { background: var(--hover-row); }
+    label.correct-highlight {
+      background: rgba(15, 110, 69, 0.14);
+      border: 1px solid rgba(15, 110, 69, 0.35);
+      padding-left: 0.35rem;
+      padding-right: 0.35rem;
+    }
+    input[type="radio"] { margin-top: 0.35rem; accent-color: var(--accent); }
+    .instant-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .instant-feedback.ok { color: var(--ok); }
+    .instant-feedback.bad { color: var(--bad); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    button {
+      font: inherit;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    button.secondary:hover {
+      background: var(--study-tint);
+    }
+    button:hover { filter: brightness(1.08); }
+    #toggle-study {
+      margin-bottom: 0.9rem;
+    }
+    .timer-card {
+      margin: 0;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 1000;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      box-shadow: 0 4px 14px rgba(28, 36, 48, 0.14);
+      min-width: 140px;
+    }
+    .timer-label {
+      margin: 0;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    #timer {
+      margin: 0.2rem 0 0;
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    @media (max-width: 880px) {
+      .timer-card {
+        right: 8px;
+        top: 8px;
+      }
+    }
+    #result {
+      max-width: none;
+      margin: 1.5rem 0 0;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: none;
+    }
+    #result.visible { display: block; }
+    #result .score { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    #result .detail { font-size: 0.9rem; color: var(--muted); }
+    .item-result { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+    .item-result.ok { color: var(--ok); }
+    .item-result.bad { color: var(--bad); }
+    .timeout-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 48, 0.92);
+      color: #fff;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .timeout-overlay.visible {
+      display: flex;
+    }
+    .timeout-card {
+      max-width: 560px;
+      width: 100%;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 1.25rem 1.15rem;
+    }
+    .timeout-card h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.25rem;
+    }
+    .timeout-card p {
+      margin: 0 0 1rem;
+      color: #d1d5db;
+    }
+    .timeout-card button {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout study-hidden">
+    <div class="panel panel-test">
+      <p class="panel-title">Practice test</p>
+  <button type="button" id="toggle-study" class="secondary" aria-pressed="true">Show study guide</button>
+  <div class="timer-card">
+    <p class="timer-label">Exam timer</p>
+    <p id="timer" aria-live="polite">00:00</p>
+  </div>
+  <form id="quiz" autocomplete="off">
+    <h1>DAMA practice quiz</h1>
+    <p class="sub">Chapter 1 — Data as an asset (ISO), DAMA and the DMBOK, DMBOK goals, data management strategy, Strategic Alignment Model, stakeholder commitment, enterprise data standards, disciplines, DMBOK v2 knowledge areas, advanced data practices, SDLC-linked data lifecycle parts, DAMA Wheel, SMART, ROT and redundancy causes, data lifecycle, information lifecycle, outsourcing and accountability, information management, unique asset behavior, and environmental components (121 questions)</p>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 1</span></legend>
+      <p>Which statement is correct?</p>
+      <label><input type="radio" name="q1" value="a" /> A) ISO 55000/55001 are international standards for asset management, and that perspective can apply when data is treated as an asset.</label>
+      <label><input type="radio" name="q1" value="b" /> B) ISO 55000/55001 define a data quality measurement framework.</label>
+      <label><input type="radio" name="q1" value="c" /> C) ISO 55000/55001 are primarily about software product quality.</label>
+    </fieldset>
+
+    <fieldset data-correct="b">
+      <legend><span class="q-num">Question 2</span></legend>
+      <p>ISO 27001 is primarily associated with which management system?</p>
+      <label><input type="radio" name="q2" value="a" /> A) Asset management</label>
+      <label><input type="radio" name="q2" value="b" /> B) Information security management</label>
+      <label><input type="radio" name="q2" value="c" /> C) Data quality</label>
+      <label><input type="radio" name="q2" value="d" /> D) Software quality</label>
+    </fieldset>
+
+    <fieldset data-correct="b">
+      <legend><span class="q-num">Question 3</span></legend>
+      <p>ISO 8000 is primarily focused on:</p>
+      <label><input type="radio" name="q3" value="a" /> A) Information security management</label>
+      <label><input type="radio" name="q3" value="b" /> B) Data quality</label>
+      <label><input type="radio" name="q3" value="c" /> C) Software quality</label>
+      <label><input type="radio" name="q3" value="d" /> D) Asset management</label>
+    </fieldset>
+
+    <fieldset data-correct="b">
+      <legend><span class="q-num">Question 4</span></legend>
+      <p>ISO 25000 is primarily focused on:</p>
+      <label><input type="radio" name="q4" value="a" /> A) Data quality</label>
+      <label><input type="radio" name="q4" value="b" /> B) Software quality</label>
+      <label><input type="radio" name="q4" value="c" /> C) Information security management</label>
+      <label><input type="radio" name="q4" value="d" /> D) Asset management</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 5</span></legend>
+      <p>Why might ISO 55000/55001 be relevant when an organization treats data as an asset?</p>
+      <label><input type="radio" name="q5" value="a" /> A) They provide an international framework for asset management that can apply to data managed as an asset.</label>
+      <label><input type="radio" name="q5" value="b" /> B) They certify that all organizational data meets ISO 8000.</label>
+      <label><input type="radio" name="q5" value="c" /> C) They eliminate the need for an information security management system such as ISO 27001.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 6</span></legend>
+      <p>Which statement best describes a key goal of data management (DMBOK)?</p>
+      <label><input type="radio" name="q6" value="a" /> A) Ensure that data can be used effectively to add value to the enterprise.</label>
+      <label><input type="radio" name="q6" value="b" /> B) Ensure that data storage and infrastructure costs are minimized above all other considerations.</label>
+      <label><input type="radio" name="q6" value="c" /> C) Ensure that legislation is the only driver of how data is governed and used.</label>
+      <label><input type="radio" name="q6" value="d" /> D) Ensure that technical platform constraints alone define success for data management.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 7</span></legend>
+      <p>How should data management goals be framed (DMBOK)?</p>
+      <label><input type="radio" name="q7" value="a" /> A) They should focus on enabling data to drive business value, and not merely on legislative or technical constraints.</label>
+      <label><input type="radio" name="q7" value="b" /> B) They should focus primarily on legislative requirements, with business value as a secondary concern.</label>
+      <label><input type="radio" name="q7" value="c" /> C) They should focus primarily on technical constraints, because business value cannot be measured.</label>
+      <label><input type="radio" name="q7" value="d" /> D) They should treat legislative and technical constraints as the only objectives that matter.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 8</span></legend>
+      <p>Which of the following is recognized as a data management discipline in the DAMA DMBOK?</p>
+      <label><input type="radio" name="q8" value="a" /> A) Metadata</label>
+      <label><input type="radio" name="q8" value="b" /> B) Data virtualization</label>
+      <label><input type="radio" name="q8" value="c" /> C) Business analysis</label>
+      <label><input type="radio" name="q8" value="d" /> D) Application portfolio management</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 9</span></legend>
+      <p>Which of the following is not identified as a data management discipline in the DAMA DMBOK?</p>
+      <label><input type="radio" name="q9" value="a" /> A) Data virtualization</label>
+      <label><input type="radio" name="q9" value="b" /> B) Data architecture</label>
+      <label><input type="radio" name="q9" value="c" /> C) Data quality</label>
+      <label><input type="radio" name="q9" value="d" /> D) Data security</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 10</span></legend>
+      <p>What do the knowledge areas on the DAMA Wheel represent?</p>
+      <label><input type="radio" name="q10" value="a" /> A) They are knowledge areas that cover the entire spectrum of data management practices.</label>
+      <label><input type="radio" name="q10" value="b" /> B) Only the technical implementation steps for a single data platform.</label>
+      <label><input type="radio" name="q10" value="c" /> C) A single business process map with no link to broader practice areas.</label>
+      <label><input type="radio" name="q10" value="d" /> D) Legislative requirements only, excluding operational data practices.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 11</span></legend>
+      <p>How are DAMA knowledge areas best described relative to processes or initiatives?</p>
+      <label><input type="radio" name="q11" value="a" /> A) They are distinct from processes or specific initiatives and focus on core competencies in data management.</label>
+      <label><input type="radio" name="q11" value="b" /> B) They are the same thing as individual project initiatives and should be used interchangeably.</label>
+      <label><input type="radio" name="q11" value="c" /> C) They apply only to one-off programs and not to ongoing data management capability.</label>
+      <label><input type="radio" name="q11" value="d" /> D) They replace the need to define any processes or initiatives in the organization.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 12</span></legend>
+      <p>Which option correctly expands the acronym SMART as used for objective-setting?</p>
+      <label><input type="radio" name="q12" value="a" /> A) Specific, Measurable, Achievable, Realistic, Timely</label>
+      <label><input type="radio" name="q12" value="b" /> B) Specific, Measurable, Achievable, Relevant, Timely</label>
+      <label><input type="radio" name="q12" value="c" /> C) Strategic, Measurable, Achievable, Realistic, Timely</label>
+      <label><input type="radio" name="q12" value="d" /> D) Specific, Meaningful, Achievable, Realistic, Timely</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 13</span></legend>
+      <p>What does applying the SMART acronym help teams do in projects and programs?</p>
+      <label><input type="radio" name="q13" value="a" /> A) Guide objective-setting so goals are clear and actionable.</label>
+      <label><input type="radio" name="q13" value="b" /> B) Limit planning to IT service tickets only, excluding program outcomes.</label>
+      <label><input type="radio" name="q13" value="c" /> C) Replace formal data governance and enterprise architecture practices.</label>
+      <label><input type="radio" name="q13" value="d" /> D) Document regulatory requirements without defining measurable outcomes.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 14</span></legend>
+      <p>Which statement correctly reflects what data management goals include (DMBOK)?</p>
+      <label><input type="radio" name="q14" value="a" /> A) They include ensuring data quality, security, and availability.</label>
+      <label><input type="radio" name="q14" value="b" /> B) They include only data quality and availability, not security.</label>
+      <label><input type="radio" name="q14" value="c" /> C) They focus exclusively on minimizing storage cost.</label>
+      <label><input type="radio" name="q14" value="d" /> D) They exclude operational considerations such as availability.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 15</span></legend>
+      <p>Which of the following is not specifically listed as a data management goal?</p>
+      <label><input type="radio" name="q15" value="a" /> A) Understanding process needs of the enterprise</label>
+      <label><input type="radio" name="q15" value="b" /> B) Ensuring data quality</label>
+      <label><input type="radio" name="q15" value="c" /> C) Ensuring data security</label>
+      <label><input type="radio" name="q15" value="d" /> D) Ensuring data availability</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 16</span></legend>
+      <p>What does the acronym ROT stand for (DMBOK)?</p>
+      <label><input type="radio" name="q16" value="a" /> A) Redundant, Obsolete, Trivial</label>
+      <label><input type="radio" name="q16" value="b" /> B) Redundant, Outdated, Trivial</label>
+      <label><input type="radio" name="q16" value="c" /> C) Replicable, Obsolete, Trivial</label>
+      <label><input type="radio" name="q16" value="d" /> D) Redundant, Obsolete, Transactional</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 17</span></legend>
+      <p>What is the goal when addressing ROT data (DMBOK)?</p>
+      <label><input type="radio" name="q17" value="a" /> A) Minimize ROT data to improve data quality and efficiency.</label>
+      <label><input type="radio" name="q17" value="b" /> B) Maximize the volume of ROT data retained for audit purposes.</label>
+      <label><input type="radio" name="q17" value="c" /> C) Treat ROT only as a security label with no link to data quality.</label>
+      <label><input type="radio" name="q17" value="d" /> D) Ignore trivial data because it has no effect on operational efficiency.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 18</span></legend>
+      <p>Which statement best defines information?</p>
+      <label><input type="radio" name="q18" value="a" /> A) Information is data in context.</label>
+      <label><input type="radio" name="q18" value="b" /> B) Information is raw data with no context.</label>
+      <label><input type="radio" name="q18" value="c" /> C) Information is any stored data, even if unorganized.</label>
+      <label><input type="radio" name="q18" value="d" /> D) Information is metadata only.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 19</span></legend>
+      <p>When does information gain value?</p>
+      <label><input type="radio" name="q19" value="a" /> A) When it is organized and processed to support decision-making.</label>
+      <label><input type="radio" name="q19" value="b" /> B) When it is left unprocessed so users can interpret it freely.</label>
+      <label><input type="radio" name="q19" value="c" /> C) Only after data is archived and no longer used.</label>
+      <label><input type="radio" name="q19" value="d" /> D) Only when used for compliance audits.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 20</span></legend>
+      <p>What makes data a unique asset compared with many physical assets?</p>
+      <label><input type="radio" name="q20" value="a" /> A) It can be used and still retain value.</label>
+      <label><input type="radio" name="q20" value="b" /> B) It always loses value every time it is used.</label>
+      <label><input type="radio" name="q20" value="c" /> C) It can only be used once before utility is depleted.</label>
+      <label><input type="radio" name="q20" value="d" /> D) It is valuable only when not accessed or reused.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 21</span></legend>
+      <p>What is the practical implication of data being reusable without depletion?</p>
+      <label><input type="radio" name="q21" value="a" /> A) Data can be reused repeatedly while retaining utility and value.</label>
+      <label><input type="radio" name="q21" value="b" /> B) Data should be consumed once and then retired to avoid loss.</label>
+      <label><input type="radio" name="q21" value="c" /> C) Reusing data always reduces its utility for future decisions.</label>
+      <label><input type="radio" name="q21" value="d" /> D) Reuse is possible only if data quality is intentionally lowered.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 22</span></legend>
+      <p>In the DAMA environmental components view, are Practices and Techniques valid environmental components of data management?</p>
+      <label><input type="radio" name="q22" value="a" /> A) Yes, they are valid environmental components in data management.</label>
+      <label><input type="radio" name="q22" value="b" /> B) No, they are not considered part of the environmental framework.</label>
+      <label><input type="radio" name="q22" value="c" /> C) They apply only to software coding standards, not data management.</label>
+      <label><input type="radio" name="q22" value="d" /> D) They are informal habits and are excluded from structured data management.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 23</span></legend>
+      <p>What do Practices and Techniques help do as environmental components?</p>
+      <label><input type="radio" name="q23" value="a" /> A) Guide how data is handled and maintained.</label>
+      <label><input type="radio" name="q23" value="b" /> B) Replace the need for data governance and stewardship.</label>
+      <label><input type="radio" name="q23" value="c" /> C) Define only network bandwidth and hardware sizing.</label>
+      <label><input type="radio" name="q23" value="d" /> D) Apply only to external vendor contracts, not internal data work.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 24</span></legend>
+      <p>In DMBOK v2, is Big Data and Data Science a separate knowledge area on its own?</p>
+      <label><input type="radio" name="q24" value="a" /> A) No, it is not a separate knowledge area in DMBOK v2.</label>
+      <label><input type="radio" name="q24" value="b" /> B) Yes, it is listed as its own dedicated knowledge area.</label>
+      <label><input type="radio" name="q24" value="c" /> C) Yes, it replaced Data Quality as a knowledge area.</label>
+      <label><input type="radio" name="q24" value="d" /> D) Only when the organization has no data governance program.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 25</span></legend>
+      <p>Which statement best reflects core DMBOK v2 knowledge areas?</p>
+      <label><input type="radio" name="q25" value="a" /> A) Core areas include Data Governance, Master and Reference Data Management, Data Quality, and Data Security among others.</label>
+      <label><input type="radio" name="q25" value="b" /> B) Big Data and Data Science is the primary knowledge area; other topics are optional add-ons.</label>
+      <label><input type="radio" name="q25" value="c" /> C) Core areas are limited to software development lifecycle practices only.</label>
+      <label><input type="radio" name="q25" value="d" /> D) Data Security and Data Quality are informal labels and not formal knowledge areas.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 26</span></legend>
+      <p>Which organization is responsible for producing the DMBOK?</p>
+      <label><input type="radio" name="q26" value="a" /> A) DAMA (Data Management Association).</label>
+      <label><input type="radio" name="q26" value="b" /> B) ISO (International Organization for Standardization).</label>
+      <label><input type="radio" name="q26" value="c" /> C) IIBA (International Institute of Business Analysis).</label>
+      <label><input type="radio" name="q26" value="d" /> D) PMI (Project Management Institute).</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 27</span></legend>
+      <p>How is the DMBOK best described?</p>
+      <label><input type="radio" name="q27" value="a" /> A) A comprehensive guide to data management practices.</label>
+      <label><input type="radio" name="q27" value="b" /> B) A standard that applies only to physical asset inventories.</label>
+      <label><input type="radio" name="q27" value="c" /> C) A certification exam with no reference body of knowledge.</label>
+      <label><input type="radio" name="q27" value="d" /> D) A software licensing framework for database vendors only.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 28</span></legend>
+      <p>Is identifying specific individuals to fill data management roles a component of the data management strategy?</p>
+      <label><input type="radio" name="q28" value="a" /> A) No, it is not a component of the data management strategy.</label>
+      <label><input type="radio" name="q28" value="b" /> B) Yes, naming individuals is required before any other strategy work.</label>
+      <label><input type="radio" name="q28" value="c" /> C) Yes, it is the primary component that defines the entire strategy.</label>
+      <label><input type="radio" name="q28" value="d" /> D) Only when the strategy is limited to hiring activities.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 29</span></legend>
+      <p>Which statement best reflects core components of a data management strategy?</p>
+      <label><input type="radio" name="q29" value="a" /> A) A compelling vision, role descriptions, a business case, and an implementation roadmap.</label>
+      <label><input type="radio" name="q29" value="b" /> B) Only a technology stack selection and a list of named individuals in each role.</label>
+      <label><input type="radio" name="q29" value="c" /> C) A vision and roadmap only, with no need for a business case or role descriptions.</label>
+      <label><input type="radio" name="q29" value="d" /> D) Regulatory filings alone, without vision, roles, business case, or roadmap.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 30</span></legend>
+      <p>How do data management professionals help maintain stakeholder commitment?</p>
+      <label><input type="radio" name="q30" value="a" /> A) Through continuous communication, education, and promotion of the value of data and information assets.</label>
+      <label><input type="radio" name="q30" value="b" /> B) By limiting communication to a single annual message with no follow-up.</label>
+      <label><input type="radio" name="q30" value="c" /> C) By avoiding discussion of data with business stakeholders to reduce noise.</label>
+      <label><input type="radio" name="q30" value="d" /> D) By focusing only on infrastructure contracts without explaining value.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 31</span></legend>
+      <p>Which statement best describes the role of promoting the value of data and information assets in maintaining stakeholder commitment?</p>
+      <label><input type="radio" name="q31" value="a" /> A) It is part of maintaining commitment, together with continuous communication and education.</label>
+      <label><input type="radio" name="q31" value="b" /> B) It is unrelated; only security policies maintain stakeholder commitment.</label>
+      <label><input type="radio" name="q31" value="c" /> C) Stakeholder commitment depends solely on software licensing terms.</label>
+      <label><input type="radio" name="q31" value="d" /> D) Value should not be discussed with stakeholders to avoid raising expectations.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 32</span></legend>
+      <p>What is a primary purpose of enterprise data standards?</p>
+      <label><input type="radio" name="q32" value="a" /> A) Promote consistent results across data practices.</label>
+      <label><input type="radio" name="q32" value="b" /> B) Eliminate the need for governance and stewardship.</label>
+      <label><input type="radio" name="q32" value="c" /> C) Define only temporary naming conventions for one-time projects.</label>
+      <label><input type="radio" name="q32" value="d" /> D) Restrict data use to technical teams only.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 33</span></legend>
+      <p>How should enterprise data standards be maintained over time?</p>
+      <label><input type="radio" name="q33" value="a" /> A) Review and update them periodically so they stay relevant and effective.</label>
+      <label><input type="radio" name="q33" value="b" /> B) Keep them fixed forever once first approved.</label>
+      <label><input type="radio" name="q33" value="c" /> C) Update them only after systems fail in production.</label>
+      <label><input type="radio" name="q33" value="d" /> D) Replace them with ad-hoc team preferences every quarter.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 34</span></legend>
+      <p>Why does information need to be managed in an organization?</p>
+      <label><input type="radio" name="q34" value="a" /> A) Because information is an organizational asset and should be managed.</label>
+      <label><input type="radio" name="q34" value="b" /> B) Because information has no asset value and is managed only for convenience.</label>
+      <label><input type="radio" name="q34" value="c" /> C) Because only technical logs count as information assets.</label>
+      <label><input type="radio" name="q34" value="d" /> D) Because information management is optional when storage is cheap.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 35</span></legend>
+      <p>What is the key outcome of managing information effectively?</p>
+      <label><input type="radio" name="q35" value="a" /> A) It helps ensure information delivers value and remains protected.</label>
+      <label><input type="radio" name="q35" value="b" /> B) It guarantees information can be shared publicly without controls.</label>
+      <label><input type="radio" name="q35" value="c" /> C) It removes the need for governance, quality, and security practices.</label>
+      <label><input type="radio" name="q35" value="d" /> D) It focuses only on archiving information, not on business value.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 36</span></legend>
+      <p>How does the Information Lifecycle relate to the Systems Delivery Lifecycle?</p>
+      <label><input type="radio" name="q36" value="a" /> A) It extends beyond the Systems Delivery Lifecycle.</label>
+      <label><input type="radio" name="q36" value="b" /> B) It is the same thing and ends when system delivery ends.</label>
+      <label><input type="radio" name="q36" value="c" /> C) It applies only during software testing activities.</label>
+      <label><input type="radio" name="q36" value="d" /> D) It applies only after systems are retired.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 37</span></legend>
+      <p>What scope does the Information Lifecycle cover in data management?</p>
+      <label><input type="radio" name="q37" value="a" /> A) The full lifecycle, from creation to disposal.</label>
+      <label><input type="radio" name="q37" value="b" /> B) Only data capture and initial storage.</label>
+      <label><input type="radio" name="q37" value="c" /> C) Only archival and legal hold processing.</label>
+      <label><input type="radio" name="q37" value="d" /> D) Only phases defined in project delivery plans.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 38</span></legend>
+      <p>When information management is outsourced, can accountability for information management be fully transferred to the vendor?</p>
+      <label><input type="radio" name="q38" value="a" /> A) No, accountability remains with the organization.</label>
+      <label><input type="radio" name="q38" value="b" /> B) Yes, the vendor becomes fully accountable for all outcomes.</label>
+      <label><input type="radio" name="q38" value="c" /> C) Yes, accountability transfers if the contract is signed.</label>
+      <label><input type="radio" name="q38" value="d" /> D) Accountability transfers only for hardware maintenance tasks.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 39</span></legend>
+      <p>What does the organization retain when outsourcing information management?</p>
+      <label><input type="radio" name="q39" value="a" /> A) Ultimate responsibility for data compliance and security.</label>
+      <label><input type="radio" name="q39" value="b" /> B) No responsibility once day-to-day operations are delegated.</label>
+      <label><input type="radio" name="q39" value="c" /> C) Responsibility only for vendor invoices, not data outcomes.</label>
+      <label><input type="radio" name="q39" value="d" /> D) Responsibility only for physical facility access badges.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 40</span></legend>
+      <p>Which set of factors best aligns with common causes of data redundancy or data rot?</p>
+      <label><input type="radio" name="q40" value="a" /> A) Poor data management practices, operational errors, inaccuracies over time, and poor assimilation of collected data.</label>
+      <label><input type="radio" name="q40" value="b" /> B) Only storage limits, with no influence from process or data quality issues.</label>
+      <label><input type="radio" name="q40" value="c" /> C) Only vendor pricing changes, regardless of data handling practices.</label>
+      <label><input type="radio" name="q40" value="d" /> D) Only user access approvals, independent of data quality drift.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 41</span></legend>
+      <p>How does poor assimilation of collected data relate to redundancy or ROT?</p>
+      <label><input type="radio" name="q41" value="a" /> A) It can contribute to redundancy and data rot when information is not integrated and maintained effectively.</label>
+      <label><input type="radio" name="q41" value="b" /> B) It has no effect because redundancy comes only from hardware failures.</label>
+      <label><input type="radio" name="q41" value="c" /> C) It reduces redundancy automatically without any governance or quality controls.</label>
+      <label><input type="radio" name="q41" value="d" /> D) It matters only for user interface design, not for data quality outcomes.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 42</span></legend>
+      <p>What best defines the data lifecycle?</p>
+      <label><input type="radio" name="q42" value="a" /> A) The path data follows from origin through usage and storage to disposal.</label>
+      <label><input type="radio" name="q42" value="b" /> B) A process limited to initial data capture and ingestion only.</label>
+      <label><input type="radio" name="q42" value="c" /> C) A framework focused only on archival records and retention policy.</label>
+      <label><input type="radio" name="q42" value="d" /> D) A project phase used only during systems delivery implementation.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 43</span></legend>
+      <p>How broad is lifecycle-based data management?</p>
+      <label><input type="radio" name="q43" value="a" /> A) It manages data through its entire existence, not just one stage.</label>
+      <label><input type="radio" name="q43" value="b" /> B) It applies only after data is stored in production databases.</label>
+      <label><input type="radio" name="q43" value="c" /> C) It applies only to disposal workflows and end-of-life deletion.</label>
+      <label><input type="radio" name="q43" value="d" /> D) It applies only while software is in active development sprints.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 44</span></legend>
+      <p>Which set lists components of the Strategic Alignment Model?</p>
+      <label><input type="radio" name="q44" value="a" /> A) Business Strategy, IT Strategy, Information Systems, and Organization and Process.</label>
+      <label><input type="radio" name="q44" value="b" /> B) Stakeholder Management, Data Quality, Metadata, and Data Governance only.</label>
+      <label><input type="radio" name="q44" value="c" /> C) IT Strategy and Information Systems only, excluding business and organizational alignment.</label>
+      <label><input type="radio" name="q44" value="d" /> D) SMART objectives, ROT minimization, ISO standards, and environmental components only.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 45</span></legend>
+      <p>Which of the following is not a component of the Strategic Alignment Model?</p>
+      <label><input type="radio" name="q45" value="a" /> A) Stakeholder Management.</label>
+      <label><input type="radio" name="q45" value="b" /> B) Business Strategy.</label>
+      <label><input type="radio" name="q45" value="c" /> C) IT Strategy.</label>
+      <label><input type="radio" name="q45" value="d" /> D) Information Systems.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 46</span></legend>
+      <p>Which set best matches advanced data practices?</p>
+      <label><input type="radio" name="q46" value="a" /> A) Analytics, Mining, Big Data, and Warehousing.</label>
+      <label><input type="radio" name="q46" value="b" /> B) Data Quality, Metadata, Data Governance, and Data Security.</label>
+      <label><input type="radio" name="q46" value="c" /> C) Only Analytics and Mining, without Big Data or Warehousing.</label>
+      <label><input type="radio" name="q46" value="d" /> D) Only ISO standards and stakeholder communication practices.</label>
+    </fieldset>
+
+    <fieldset data-correct="b">
+      <legend><span class="q-num">Question 47</span></legend>
+      <p>Which item is not considered an advanced data practice in this context?</p>
+      <label><input type="radio" name="q47" value="a" /> A) Big Data.</label>
+      <label><input type="radio" name="q47" value="b" /> B) Data Quality.</label>
+      <label><input type="radio" name="q47" value="c" /> C) Analytics.</label>
+      <label><input type="radio" name="q47" value="d" /> D) Warehousing.</label>
+    </fieldset>
+
+    <fieldset data-correct="a">
+      <legend><span class="q-num">Question 48</span></legend>
+      <p>Which set aligns with parts of the data lifecycle integral to the SDLC?</p>
+      <label><input type="radio" name="q48" value="a" /> A) Plan, Specify, and Enable.</label>
+      <label><input type="radio" name="q48" value="b" /> B) Archive, Encrypt, and Audit only.</label>
+      <label><input type="radio" name="q48" value="c" /> C) Only disposal and deletion workflows.</label>
+      <label><input type="radio" name="q48" value="d" /> D) Strategy communication, stakeholder updates, and standards review only.</label>
+    </fieldset>
+
+    <fieldset data-correct="c">
+      <legend><span class="q-num">Question 49</span></legend>
+      <p>What do these SDLC-linked data lifecycle parts emphasize?</p>
+      <label><input type="radio" name="q49" value="a" /> A) A single phase limited to post-deployment storage.</label>
+      <label><input type="radio" name="q49" value="b" /> B) Only initial data creation, with no ongoing usage or disposal concerns.</label>
+      <label><input type="radio" name="q49" value="c" /> C) Data creation, usage, and disposal across the lifecycle.</label>
+      <label><input type="radio" name="q49" value="d" /> D) User interface design standards independent of data management.</label>
+    </fieldset>
+
+    <fieldset data-correct="c">
+      <legend><span class="q-num">Question 50</span></legend>
+      <p>Processed data with meaning</p>
+      <label><input type="radio" name="q50" value="a" /> A) Raw records</label>
+      <label><input type="radio" name="q50" value="b" /> B) Database logs</label>
+      <label><input type="radio" name="q50" value="c" /> C) Processed data with meaning</label>
+      <label><input type="radio" name="q50" value="d" /> D) Stored files</label>
+    </fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 51</span></legend><p>Knowledge is:</p><label><input type="radio" name="q51" value="a" /> A) Unorganized data</label><label><input type="radio" name="q51" value="b" /> B) Information with experience and context</label><label><input type="radio" name="q51" value="c" /> C) Raw input</label><label><input type="radio" name="q51" value="d" /> D) Database records</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 52</span></legend><p>Wisdom is:</p><label><input type="radio" name="q52" value="a" /> A) Data storage</label><label><input type="radio" name="q52" value="b" /> B) Applying knowledge for decisions</label><label><input type="radio" name="q52" value="c" /> C) Data cleaning</label><label><input type="radio" name="q52" value="d" /> D) Reporting</label></fieldset>
+
+    <fieldset data-correct="c"><legend><span class="q-num">Question 53</span></legend><p>Data becomes valuable when:</p><label><input type="radio" name="q53" value="a" /> A) Stored</label><label><input type="radio" name="q53" value="b" /> B) Deleted</label><label><input type="radio" name="q53" value="c" /> C) Used for decisions</label><label><input type="radio" name="q53" value="d" /> D) Collected</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 54</span></legend><p>Data is considered an organizational asset because:</p><label><input type="radio" name="q54" value="a" /> A) It is expensive</label><label><input type="radio" name="q54" value="b" /> B) It can be reused and shared</label><label><input type="radio" name="q54" value="c" /> C) It is physical</label><label><input type="radio" name="q54" value="d" /> D) It cannot change</label></fieldset>
+
+    <fieldset data-correct="c"><legend><span class="q-num">Question 55</span></legend><p>Data differs from physical assets because it is:</p><label><input type="radio" name="q55" value="a" /> A) Limited</label><label><input type="radio" name="q55" value="b" /> B) Consumable</label><label><input type="radio" name="q55" value="c" /> C) Non-depleting</label><label><input type="radio" name="q55" value="d" /> D) Destroyed when used</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 56</span></legend><p>Metadata is:</p><label><input type="radio" name="q56" value="a" /> A) Raw data</label><label><input type="radio" name="q56" value="b" /> B) Data about data</label><label><input type="radio" name="q56" value="c" /> C) Reports</label><label><input type="radio" name="q56" value="d" /> D) Dashboards</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 57</span></legend><p>Example of metadata is:</p><label><input type="radio" name="q57" value="a" /> A) Customer name</label><label><input type="radio" name="q57" value="b" /> B) File size and creation date</label><label><input type="radio" name="q57" value="c" /> C) Sales amount</label><label><input type="radio" name="q57" value="d" /> D) Age</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 58</span></legend><p>Data management mainly focuses on:</p><label><input type="radio" name="q58" value="a" /> A) Hardware</label><label><input type="radio" name="q58" value="b" /> B) Controlling and using data effectively</label><label><input type="radio" name="q58" value="c" /> C) Software design</label><label><input type="radio" name="q58" value="d" /> D) Networking</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 59</span></legend><p>Data governance is:</p><label><input type="radio" name="q59" value="a" /> A) Data storage</label><label><input type="radio" name="q59" value="b" /> B) Exercise of authority and control over data</label><label><input type="radio" name="q59" value="c" /> C) Data deletion</label><label><input type="radio" name="q59" value="d" /> D) Reporting</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 60</span></legend><p>Main goal of data governance is:</p><label><input type="radio" name="q60" value="a" /> A) Reduce cost</label><label><input type="radio" name="q60" value="b" /> B) Ensure data is managed properly</label><label><input type="radio" name="q60" value="c" /> C) Increase servers</label><label><input type="radio" name="q60" value="d" /> D) Build apps</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 61</span></legend><p>Data lifecycle starts with:</p><label><input type="radio" name="q61" value="a" /> A) Archiving</label><label><input type="radio" name="q61" value="b" /> B) Creation</label><label><input type="radio" name="q61" value="c" /> C) Deletion</label><label><input type="radio" name="q61" value="d" /> D) Analysis</label></fieldset>
+
+    <fieldset data-correct="c"><legend><span class="q-num">Question 62</span></legend><p>Data lifecycle ends with:</p><label><input type="radio" name="q62" value="a" /> A) Storage</label><label><input type="radio" name="q62" value="b" /> B) Collection</label><label><input type="radio" name="q62" value="c" /> C) Disposal</label><label><input type="radio" name="q62" value="d" /> D) Processing</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 63</span></legend><p>Data ownership refers to:</p><label><input type="radio" name="q63" value="a" /> A) IT control</label><label><input type="radio" name="q63" value="b" /> B) Responsibility for data decisions</label><label><input type="radio" name="q63" value="c" /> C) System admin</label><label><input type="radio" name="q63" value="d" /> D) Software ownership</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 64</span></legend><p>Data stewardship is:</p><label><input type="radio" name="q64" value="a" /> A) Financial control</label><label><input type="radio" name="q64" value="b" /> B) Managing data quality and usage</label><label><input type="radio" name="q64" value="c" /> C) Programming</label><label><input type="radio" name="q64" value="d" /> D) Networking</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 65</span></legend><p>Data custodian is responsible for:</p><label><input type="radio" name="q65" value="a" /> A) Business decisions</label><label><input type="radio" name="q65" value="b" /> B) Technical storage and security</label><label><input type="radio" name="q65" value="c" /> C) Marketing</label><label><input type="radio" name="q65" value="d" /> D) Analysis</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 66</span></legend><p>Data quality means:</p><label><input type="radio" name="q66" value="a" /> A) Large volume</label><label><input type="radio" name="q66" value="b" /> B) Accuracy and reliability</label><label><input type="radio" name="q66" value="c" /> C) Speed</label><label><input type="radio" name="q66" value="d" /> D) Format only</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 67</span></legend><p>Poor data quality leads to:</p><label><input type="radio" name="q67" value="a" /> A) Better decisions</label><label><input type="radio" name="q67" value="b" /> B) Wrong decisions</label><label><input type="radio" name="q67" value="c" /> C) Faster systems</label><label><input type="radio" name="q67" value="d" /> D) Less storage</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 68</span></legend><p>Data governance belongs to:</p><label><input type="radio" name="q68" value="a" /> A) IT only</label><label><input type="radio" name="q68" value="b" /> B) Organization-wide responsibility</label><label><input type="radio" name="q68" value="c" /> C) HR only</label><label><input type="radio" name="q68" value="d" /> D) Marketing only</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 69</span></legend><p>Data is best described as:</p><label><input type="radio" name="q69" value="a" /> A) Physical object</label><label><input type="radio" name="q69" value="b" /> B) Strategic asset</label><label><input type="radio" name="q69" value="c" /> C) Software</label><label><input type="radio" name="q69" value="d" /> D) Hardware</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 70</span></legend><p>Information is:</p><label><input type="radio" name="q70" value="a" /> A) Unstructured noise</label><label><input type="radio" name="q70" value="b" /> B) Contextualized data</label><label><input type="radio" name="q70" value="c" /> C) Hardware output</label><label><input type="radio" name="q70" value="d" /> D) Random storage</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 71</span></legend><p>Knowledge comes from:</p><label><input type="radio" name="q71" value="a" /> A) Random files</label><label><input type="radio" name="q71" value="b" /> B) Experience + information</label><label><input type="radio" name="q71" value="c" /> C) Storage systems</label><label><input type="radio" name="q71" value="d" /> D) Networks</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 72</span></legend><p>A key characteristic of data is:</p><label><input type="radio" name="q72" value="a" /> A) Always physical</label><label><input type="radio" name="q72" value="b" /> B) Easily duplicated</label><label><input type="radio" name="q72" value="c" /> C) Expensive to copy</label><label><input type="radio" name="q72" value="d" /> D) Non-digital</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 73</span></legend><p>Data governance ensures:</p><label><input type="radio" name="q73" value="a" /> A) Security only</label><label><input type="radio" name="q73" value="b" /> B) Accountability and control</label><label><input type="radio" name="q73" value="c" /> C) Hardware speed</label><label><input type="radio" name="q73" value="d" /> D) Software design</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 74</span></legend><p>Who is responsible for data definition?</p><label><input type="radio" name="q74" value="a" /> A) Steward</label><label><input type="radio" name="q74" value="b" /> B) Developer</label><label><input type="radio" name="q74" value="c" /> C) CEO only</label><label><input type="radio" name="q74" value="d" /> D) Analyst</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 75</span></legend><p>Who ensures data is technically stored properly?</p><label><input type="radio" name="q75" value="a" /> A) Steward</label><label><input type="radio" name="q75" value="b" /> B) Custodian</label><label><input type="radio" name="q75" value="c" /> C) Owner</label><label><input type="radio" name="q75" value="d" /> D) User</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 76</span></legend><p>Data is reusable because it is:</p><label><input type="radio" name="q76" value="a" /> A) Physical</label><label><input type="radio" name="q76" value="b" /> B) Non-rival</label><label><input type="radio" name="q76" value="c" /> C) Destroyed after use</label><label><input type="radio" name="q76" value="d" /> D) Limited</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 77</span></legend><p>Data value increases when:</p><label><input type="radio" name="q77" value="a" /> A) Stored longer</label><label><input type="radio" name="q77" value="b" /> B) Combined with context</label><label><input type="radio" name="q77" value="c" /> C) Deleted</label><label><input type="radio" name="q77" value="d" /> D) Ignored</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 78</span></legend><p>Governance defines:</p><label><input type="radio" name="q78" value="a" /> A) Coding rules</label><label><input type="radio" name="q78" value="b" /> B) Decision rights</label><label><input type="radio" name="q78" value="c" /> C) UI design</label><label><input type="radio" name="q78" value="d" /> D) Hardware specs</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 79</span></legend><p>Data lifecycle management includes:</p><label><input type="radio" name="q79" value="a" /> A) Creation to disposal</label><label><input type="radio" name="q79" value="b" /> B) Only storage</label><label><input type="radio" name="q79" value="c" /> C) Only analysis</label><label><input type="radio" name="q79" value="d" /> D) Only reporting</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 80</span></legend><p>Data management is:</p><label><input type="radio" name="q80" value="a" /> A) A technical task only</label><label><input type="radio" name="q80" value="b" /> B) A business function</label><label><input type="radio" name="q80" value="c" /> C) Optional</label><label><input type="radio" name="q80" value="d" /> D) Temporary</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 81</span></legend><p>Data quality dimensions include:</p><label><input type="radio" name="q81" value="a" /> A) Speed only</label><label><input type="radio" name="q81" value="b" /> B) Accuracy, completeness</label><label><input type="radio" name="q81" value="c" /> C) UI design</label><label><input type="radio" name="q81" value="d" /> D) Color coding</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 82</span></legend><p>Data governance framework includes:</p><label><input type="radio" name="q82" value="a" /> A) Policies and roles</label><label><input type="radio" name="q82" value="b" /> B) Only software</label><label><input type="radio" name="q82" value="c" /> C) Only hardware</label><label><input type="radio" name="q82" value="d" /> D) Only databases</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 83</span></legend><p>Data stewardship focuses on:</p><label><input type="radio" name="q83" value="a" /> A) Business usage</label><label><input type="radio" name="q83" value="b" /> B) Data control</label><label><input type="radio" name="q83" value="c" /> C) Sales</label><label><input type="radio" name="q83" value="d" /> D) Hardware</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 84</span></legend><p>Data ownership is usually assigned to:</p><label><input type="radio" name="q84" value="a" /> A) IT staff</label><label><input type="radio" name="q84" value="b" /> B) Business roles</label><label><input type="radio" name="q84" value="c" /> C) Developers</label><label><input type="radio" name="q84" value="d" /> D) Users</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 85</span></legend><p>Data custodian works in:</p><label><input type="radio" name="q85" value="a" /> A) Business</label><label><input type="radio" name="q85" value="b" /> B) IT department</label><label><input type="radio" name="q85" value="c" /> C) HR</label><label><input type="radio" name="q85" value="d" /> D) Marketing</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 86</span></legend><p>Data is considered valuable because:</p><label><input type="radio" name="q86" value="a" /> A) It is rare</label><label><input type="radio" name="q86" value="b" /> B) It supports decisions</label><label><input type="radio" name="q86" value="c" /> C) It is physical</label><label><input type="radio" name="q86" value="d" /> D) It is heavy</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 87</span></legend><p>Data becomes information when:</p><label><input type="radio" name="q87" value="a" /> A) Stored</label><label><input type="radio" name="q87" value="b" /> B) Processed and contextualized</label><label><input type="radio" name="q87" value="c" /> C) Deleted</label><label><input type="radio" name="q87" value="d" /> D) Encrypted</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 88</span></legend><p>Data governance is driven by:</p><label><input type="radio" name="q88" value="a" /> A) IT only</label><label><input type="radio" name="q88" value="b" /> B) Business needs</label><label><input type="radio" name="q88" value="c" /> C) Developers</label><label><input type="radio" name="q88" value="d" /> D) Users</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 89</span></legend><p>Metadata helps:</p><label><input type="radio" name="q89" value="a" /> A) Hide data</label><label><input type="radio" name="q89" value="b" /> B) Describe data</label><label><input type="radio" name="q89" value="c" /> C) Delete data</label><label><input type="radio" name="q89" value="d" /> D) Encrypt data</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 90</span></legend><p>Data lifecycle includes:</p><label><input type="radio" name="q90" value="a" /> A) Only usage</label><label><input type="radio" name="q90" value="b" /> B) Full journey of data</label><label><input type="radio" name="q90" value="c" /> C) Only storage</label><label><input type="radio" name="q90" value="d" /> D) Only backup</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 91</span></legend><p>Data quality ensures:</p><label><input type="radio" name="q91" value="a" /> A) Reliable decisions</label><label><input type="radio" name="q91" value="b" /> B) Faster internet</label><label><input type="radio" name="q91" value="c" /> C) More storage</label><label><input type="radio" name="q91" value="d" /> D) Better UI</label></fieldset>
+
+    <fieldset data-correct="c"><legend><span class="q-num">Question 92</span></legend><p>Data is NOT:</p><label><input type="radio" name="q92" value="a" /> A) Reusable</label><label><input type="radio" name="q92" value="b" /> B) Shareable</label><label><input type="radio" name="q92" value="c" /> C) Consumed when used</label><label><input type="radio" name="q92" value="d" /> D) Copyable</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 93</span></legend><p>Knowledge requires:</p><label><input type="radio" name="q93" value="a" /> A) Data only</label><label><input type="radio" name="q93" value="b" /> B) Experience</label><label><input type="radio" name="q93" value="c" /> C) Storage</label><label><input type="radio" name="q93" value="d" /> D) Hardware</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 94</span></legend><p>Data management supports:</p><label><input type="radio" name="q94" value="a" /> A) Business strategy</label><label><input type="radio" name="q94" value="b" /> B) Only IT</label><label><input type="radio" name="q94" value="c" /> C) Only HR</label><label><input type="radio" name="q94" value="d" /> D) Only finance</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 95</span></legend><p>Data is different from information because:</p><label><input type="radio" name="q95" value="a" /> A) It has meaning</label><label><input type="radio" name="q95" value="b" /> B) It is raw</label><label><input type="radio" name="q95" value="c" /> C) It is processed</label><label><input type="radio" name="q95" value="d" /> D) It is analyzed</label></fieldset>
+
+    <fieldset data-correct="c"><legend><span class="q-num">Question 96</span></legend><p>Which role defines data rules?</p><label><input type="radio" name="q96" value="a" /> A) Custodian</label><label><input type="radio" name="q96" value="b" /> B) Steward</label><label><input type="radio" name="q96" value="c" /> C) Owner</label><label><input type="radio" name="q96" value="d" /> D) User</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 97</span></legend><p>Which role enforces data quality?</p><label><input type="radio" name="q97" value="a" /> A) Steward</label><label><input type="radio" name="q97" value="b" /> B) Developer</label><label><input type="radio" name="q97" value="c" /> C) Analyst</label><label><input type="radio" name="q97" value="d" /> D) User</label></fieldset>
+
+    <fieldset data-correct="c"><legend><span class="q-num">Question 98</span></legend><p>Data governance is NOT:</p><label><input type="radio" name="q98" value="a" /> A) Policy framework</label><label><input type="radio" name="q98" value="b" /> B) Decision authority</label><label><input type="radio" name="q98" value="c" /> C) Technical storage</label><label><input type="radio" name="q98" value="d" /> D) Accountability system</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 99</span></legend><p>Data value increases with:</p><label><input type="radio" name="q99" value="a" /> A) Context</label><label><input type="radio" name="q99" value="b" /> B) Deletion</label><label><input type="radio" name="q99" value="c" /> C) Loss</label><label><input type="radio" name="q99" value="d" /> D) Ignorance</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 100</span></legend><p>Metadata is critical because it:</p><label><input type="radio" name="q100" value="a" /> A) Deletes data</label><label><input type="radio" name="q100" value="b" /> B) Describes data</label><label><input type="radio" name="q100" value="c" /> C) Encrypts data</label><label><input type="radio" name="q100" value="d" /> D) Stores data</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 101</span></legend><p>Custodian role is:</p><label><input type="radio" name="q101" value="a" /> A) Business control</label><label><input type="radio" name="q101" value="b" /> B) Technical control</label><label><input type="radio" name="q101" value="c" /> C) Strategic control</label><label><input type="radio" name="q101" value="d" /> D) Legal control</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 102</span></legend><p>Data governance operates at:</p><label><input type="radio" name="q102" value="a" /> A) Department level only</label><label><input type="radio" name="q102" value="b" /> B) Organizational level</label><label><input type="radio" name="q102" value="c" /> C) System level only</label><label><input type="radio" name="q102" value="d" /> D) User level</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 103</span></legend><p>Data quality includes:</p><label><input type="radio" name="q103" value="a" /> A) Accuracy</label><label><input type="radio" name="q103" value="b" /> B) Speed</label><label><input type="radio" name="q103" value="c" /> C) Color</label><label><input type="radio" name="q103" value="d" /> D) Format only</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 104</span></legend><p>Poor data quality causes:</p><label><input type="radio" name="q104" value="a" /> A) Better insight</label><label><input type="radio" name="q104" value="b" /> B) Wrong decisions</label><label><input type="radio" name="q104" value="c" /> C) Faster systems</label><label><input type="radio" name="q104" value="d" /> D) Less storage</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 105</span></legend><p>Data becomes useful when:</p><label><input type="radio" name="q105" value="a" /> A) Stored</label><label><input type="radio" name="q105" value="b" /> B) Contextualized</label><label><input type="radio" name="q105" value="c" /> C) Deleted</label><label><input type="radio" name="q105" value="d" /> D) Ignored</label></fieldset>
+
+    <fieldset data-correct="d"><legend><span class="q-num">Question 106</span></legend><p>Data is:</p><label><input type="radio" name="q106" value="a" /> A) Consumed</label><label><input type="radio" name="q106" value="b" /> B) Reused</label><label><input type="radio" name="q106" value="c" /> C) Shared</label><label><input type="radio" name="q106" value="d" /> D) All of above</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 107</span></legend><p>Data ownership is:</p><label><input type="radio" name="q107" value="a" /> A) IT responsibility</label><label><input type="radio" name="q107" value="b" /> B) Business responsibility</label><label><input type="radio" name="q107" value="c" /> C) Developer responsibility</label><label><input type="radio" name="q107" value="d" /> D) User responsibility</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 108</span></legend><p>Data custodian focuses on:</p><label><input type="radio" name="q108" value="a" /> A) Strategy</label><label><input type="radio" name="q108" value="b" /> B) Technical systems</label><label><input type="radio" name="q108" value="c" /> C) Decisions</label><label><input type="radio" name="q108" value="d" /> D) Policies</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 109</span></legend><p>Data stewardship ensures:</p><label><input type="radio" name="q109" value="a" /> A) Storage</label><label><input type="radio" name="q109" value="b" /> B) Quality</label><label><input type="radio" name="q109" value="c" /> C) Coding</label><label><input type="radio" name="q109" value="d" /> D) Design</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 110</span></legend><p>Metadata helps with:</p><label><input type="radio" name="q110" value="a" /> A) Understanding data</label><label><input type="radio" name="q110" value="b" /> B) Deleting data</label><label><input type="radio" name="q110" value="c" /> C) Encrypting data</label><label><input type="radio" name="q110" value="d" /> D) Storing data</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 111</span></legend><p>Data governance is required because:</p><label><input type="radio" name="q111" value="a" /> A) Data is simple</label><label><input type="radio" name="q111" value="b" /> B) Data is complex</label><label><input type="radio" name="q111" value="c" /> C) Data is small</label><label><input type="radio" name="q111" value="d" /> D) Data is static</label></fieldset>
+
+    <fieldset data-correct="d"><legend><span class="q-num">Question 112</span></legend><p>Data management includes:</p><label><input type="radio" name="q112" value="a" /> A) Governance</label><label><input type="radio" name="q112" value="b" /> B) Storage</label><label><input type="radio" name="q112" value="c" /> C) Quality</label><label><input type="radio" name="q112" value="d" /> D) All of above</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 113</span></legend><p>Information is created when:</p><label><input type="radio" name="q113" value="a" /> A) Data is processed</label><label><input type="radio" name="q113" value="b" /> B) Data is deleted</label><label><input type="radio" name="q113" value="c" /> C) Data is stored</label><label><input type="radio" name="q113" value="d" /> D) Data is ignored</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 114</span></legend><p>Governance ensures accountability through:</p><label><input type="radio" name="q114" value="a" /> A) Roles</label><label><input type="radio" name="q114" value="b" /> B) Code</label><label><input type="radio" name="q114" value="c" /> C) UI</label><label><input type="radio" name="q114" value="d" /> D) Servers</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 115</span></legend><p>Data is valuable because:</p><label><input type="radio" name="q115" value="a" /> A) It is rare</label><label><input type="radio" name="q115" value="b" /> B) It supports decisions</label><label><input type="radio" name="q115" value="c" /> C) It is heavy</label><label><input type="radio" name="q115" value="d" /> D) It is physical</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 116</span></legend><p>Data governance includes:</p><label><input type="radio" name="q116" value="a" /> A) Policies</label><label><input type="radio" name="q116" value="b" /> B) Hardware</label><label><input type="radio" name="q116" value="c" /> C) Apps</label><label><input type="radio" name="q116" value="d" /> D) UI</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 117</span></legend><p>Data quality improves:</p><label><input type="radio" name="q117" value="a" /> A) Decisions</label><label><input type="radio" name="q117" value="b" /> B) Storage</label><label><input type="radio" name="q117" value="c" /> C) Servers</label><label><input type="radio" name="q117" value="d" /> D) Internet</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 118</span></legend><p>Data stewardship belongs to:</p><label><input type="radio" name="q118" value="a" /> A) IT</label><label><input type="radio" name="q118" value="b" /> B) Business</label><label><input type="radio" name="q118" value="c" /> C) Network</label><label><input type="radio" name="q118" value="d" /> D) Hardware</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 119</span></legend><p>Custodian belongs to:</p><label><input type="radio" name="q119" value="a" /> A) Business</label><label><input type="radio" name="q119" value="b" /> B) IT</label><label><input type="radio" name="q119" value="c" /> C) HR</label><label><input type="radio" name="q119" value="d" /> D) Marketing</label></fieldset>
+
+    <fieldset data-correct="a"><legend><span class="q-num">Question 120</span></legend><p>Data governance defines:</p><label><input type="radio" name="q120" value="a" /> A) Rules</label><label><input type="radio" name="q120" value="b" /> B) Colors</label><label><input type="radio" name="q120" value="c" /> C) Screens</label><label><input type="radio" name="q120" value="d" /> D) Files</label></fieldset>
+
+    <fieldset data-correct="b"><legend><span class="q-num">Question 121</span></legend><p>Data governance scope is:</p><label><input type="radio" name="q121" value="a" /> A) IT only</label><label><input type="radio" name="q121" value="b" /> B) Organization-wide</label><label><input type="radio" name="q121" value="c" /> C) Users only</label><label><input type="radio" name="q121" value="d" /> D) Developers only</label></fieldset>
+
+    <div class="actions">
+      <button type="button" id="check">Check answers</button>
+      <button type="reset" class="secondary" id="reset">Reset</button>
+    </div>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+    </div>
+
+    <aside class="panel panel-study" aria-label="Study guide for Chapter 1">
+      <p class="panel-title">Study guide</p>
+      <p class="chapter-label">Chapter 1</p>
+      <div class="study-guide">
+        <div class="study-topic">
+          <h2>Data as an organizational asset</h2>
+          <h3>ISO standards for asset management</h3>
+          <ul>
+            <li><strong>ISO 55000 / ISO 55001</strong> — International standards for <strong>asset management</strong>. This perspective applies when <strong>data is treated as an asset</strong>.</li>
+            <li><strong>ISO 27001</strong> — <strong>Information security management</strong> (ISMS).</li>
+            <li><strong>ISO 8000</strong> — <strong>Data quality</strong>.</li>
+            <li><strong>ISO 25000</strong> — <strong>Software quality</strong> (software product quality).</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Producer of the DMBOK</h2>
+          <ul>
+            <li>The <strong>Data Management Association (DAMA)</strong> is responsible for <strong>producing the DMBOK</strong>.</li>
+            <li>The DMBOK provides a <strong>comprehensive guide</strong> to <strong>data management practices</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Data management goals (DMBOK)</h2>
+          <ul>
+            <li>A <strong>key goal</strong> of data management is to ensure that data can be used <strong>effectively</strong> to <strong>add value to the enterprise</strong>.</li>
+            <li><strong>Goals</strong> must focus on <strong>enabling data to drive business value</strong> and <strong>not merely</strong> on <strong>legislative</strong> or <strong>technical constraints</strong>.</li>
+            <li>Data management <strong>goals include</strong> ensuring <strong>data quality</strong>, <strong>security</strong>, and <strong>availability</strong>.</li>
+            <li><strong>Understanding process needs of the enterprise</strong> is <strong>not</strong> specifically listed as a data management goal.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Components of a data management strategy</h2>
+          <ul>
+            <li><strong>Identifying individuals</strong> for data management roles is <strong>not</strong> a <strong>component</strong> of a data management strategy.</li>
+            <li><strong>Core components</strong> include a <strong>compelling vision</strong>, <strong>role descriptions</strong>, a <strong>business case</strong>, and an <strong>implementation roadmap</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Components of the Strategic Alignment Model</h2>
+          <ul>
+            <li>The model includes <strong>Business Strategy</strong>, <strong>IT Strategy</strong>, <strong>Information Systems</strong>, and <strong>Organization and Process</strong>.</li>
+            <li><strong>Stakeholder Management</strong> is <strong>not</strong> a component of the Strategic Alignment Model.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Maintaining stakeholder commitment</h2>
+          <ul>
+            <li>Data management professionals maintain stakeholder commitment through <strong>continuous communication</strong>, <strong>education</strong>, and <strong>promotion of the value</strong> of <strong>data and information assets</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Enterprise data standards</h2>
+          <ul>
+            <li>Data standards should promote <strong>consistent results</strong>.</li>
+            <li>Data standards must be <strong>reviewed and updated periodically</strong> to remain <strong>relevant</strong> and <strong>effective</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Data management disciplines</h2>
+          <p>The following are recognized disciplines of data management (DAMA DMBOK):</p>
+          <ul>
+            <li>Data Governance</li>
+            <li>Data Architecture</li>
+            <li>Data Modeling and Design</li>
+            <li>Data Storage and Operations</li>
+            <li>Data Security</li>
+            <li>Data Integration and Interoperability</li>
+            <li>Document and Content Management</li>
+            <li>Reference and Master Data</li>
+            <li>Data Warehousing and Business Intelligence</li>
+            <li>Metadata</li>
+            <li>Data Quality</li>
+          </ul>
+          <p>Data virtualization is not listed as a discipline in the DAMA DMBOK.</p>
+        </div>
+        <div class="study-topic">
+          <h2>DAMA Wheel contents</h2>
+          <ul>
+            <li>The <strong>DAMA Wheel</strong> contains <strong>Knowledge Areas</strong> that cover the <strong>entire spectrum</strong> of data management practices.</li>
+            <li>These knowledge areas are <strong>distinct from processes or specific initiatives</strong> and focus on <strong>core competencies</strong> in data management.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>DMBOK v2 Knowledge Areas</h2>
+          <ul>
+            <li><strong>Big Data &amp; Data Science</strong> is <strong>not</strong> a <strong>separate knowledge area</strong> in DMBOK v2.</li>
+            <li><strong>Core</strong> knowledge areas <strong>include</strong> (among others) <strong>Data Governance</strong>, <strong>Master &amp; Reference Data Management</strong>, <strong>Data Quality</strong>, and <strong>Data Security</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Advanced data practices (DMBOK)</h2>
+          <ul>
+            <li>Advanced data practices include <strong>Analytics</strong>, <strong>Mining</strong>, <strong>Big Data</strong>, and <strong>Warehousing</strong>.</li>
+            <li><strong>Data Quality</strong> is <strong>not</strong> considered an advanced practice; it is <strong>foundational</strong> in data management.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>SMART objectives</h2>
+          <ul>
+            <li><strong>SMART</strong> stands for: <strong>Specific</strong>, <strong>Measurable</strong>, <strong>Achievable</strong>, <strong>Realistic</strong>, <strong>Timely</strong>.</li>
+            <li>This acronym helps guide <strong>objective-setting</strong> in <strong>projects and programs</strong>, ensuring goals are <strong>clear and actionable</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>ROT data (DMBOK)</h2>
+          <ul>
+            <li><strong>ROT</strong> stands for data that is <strong>Redundant</strong>, <strong>Obsolete</strong>, and <strong>Trivial</strong>.</li>
+            <li>The goal is to <strong>minimize ROT data</strong> to improve <strong>data quality</strong> and <strong>efficiency</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Causes of redundancy or ROT</h2>
+          <ul>
+            <li><strong>Poor data management practices</strong> contribute to <strong>redundancy</strong> and <strong>ROT</strong>.</li>
+            <li>Other issues can include <strong>server errors</strong>, <strong>human error</strong>, <strong>dataset inaccuracies</strong> that develop <strong>over time</strong>, and <strong>poor assimilation</strong> of collected data.</li>
+            <li>These factors can lead to <strong>data redundancy</strong> or <strong>data rot</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Definition of information</h2>
+          <ul>
+            <li><strong>Information</strong> is defined as <strong>data in context</strong>.</li>
+            <li>It gains value when it is <strong>organized and processed</strong> to support <strong>decision-making</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Why information needs to be managed</h2>
+          <ul>
+            <li>Information is an <strong>asset of the organization</strong>.</li>
+            <li>It needs to be <strong>managed</strong> to ensure it <strong>delivers value</strong> and is <strong>protected</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Information lifecycle</h2>
+          <ul>
+            <li>The <strong>Information Lifecycle</strong> exists <strong>beyond</strong> the <strong>Systems Delivery Lifecycle</strong>.</li>
+            <li>It applies to data management through the <strong>entire lifecycle</strong>, from <strong>creation</strong> to <strong>disposal</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Definition of the data lifecycle</h2>
+          <ul>
+            <li>The data lifecycle represents the <strong>path</strong> data follows from its <strong>point of origin</strong> to <strong>usage</strong>, <strong>storage</strong>, and <strong>disposal</strong>.</li>
+            <li>It encompasses management of data through its <strong>entire existence</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Parts of the data lifecycle in the SDLC (DMBOK)</h2>
+          <ul>
+            <li>The parts of the data lifecycle integral to the Systems Development Lifecycle include <strong>Plan</strong>, <strong>Specify</strong>, and <strong>Enable</strong>.</li>
+            <li>These parts focus on <strong>data creation</strong>, <strong>usage</strong>, and <strong>disposal</strong> across the lifecycle.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Outsourcing information management</h2>
+          <ul>
+            <li>When outsourcing, organizations may transfer <strong>control</strong> but <strong>not</strong> <strong>accountability</strong>.</li>
+            <li>The organization retains <strong>ultimate responsibility</strong> for <strong>data compliance</strong> and <strong>security</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Data as a unique asset</h2>
+          <ul>
+            <li>Data differs from many other assets because it can be <strong>used</strong> yet still <strong>retain value</strong>.</li>
+            <li>Data can be <strong>reused</strong> without depleting its <strong>utility</strong>.</li>
+          </ul>
+        </div>
+        <div class="study-topic">
+          <h2>Environmental components of data management</h2>
+          <ul>
+            <li><strong>Practices &amp; Techniques</strong> are valid <strong>environmental components</strong> in the context of data management.</li>
+            <li>They guide how data is <strong>handled</strong> and <strong>maintained</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div id="timeout-overlay" class="timeout-overlay" aria-live="assertive">
+    <div class="timeout-card">
+      <h2>Time is up - Exam failed</h2>
+      <p>You did not answer all questions within the allowed time.</p>
+      <button type="button" id="retake-exam">Retake Exam</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("quiz");
+      const result = document.getElementById("result");
+      const layout = document.querySelector(".layout");
+      const toggleStudyBtn = document.getElementById("toggle-study");
+      const timerEl = document.getElementById("timer");
+      const timeoutOverlay = document.getElementById("timeout-overlay");
+      const retakeBtn = document.getElementById("retake-exam");
+      const actions = form.querySelector(".actions");
+      let fieldsets = Array.from(form.querySelectorAll("fieldset[data-correct]"));
+      const MAX_TIME_MS = fieldsets.length * 60 * 1000;
+      let timerStarted = false;
+      let timerStartMs = 0;
+      let timerInterval = null;
+      let timeUpHandled = false;
+
+      function shuffleArray(items) {
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = items[i];
+          items[i] = items[j];
+          items[j] = tmp;
+        }
+      }
+
+      function optionTextWithoutLetter(label) {
+        return label.textContent.replace(/^\s*[A-D]\)\s*/i, "").replace(/\s+/g, " ").trim();
+      }
+
+      function shuffleQuestionsOnLoad() {
+        shuffleArray(fieldsets);
+        fieldsets.forEach(function (fs, idx) {
+          const labels = Array.from(fs.querySelectorAll("label"));
+          const optionRows = labels.map(function (label) {
+            const input = label.querySelector('input[type="radio"]');
+            return {
+              label: label,
+              value: input ? input.value : "",
+              rawText: optionTextWithoutLetter(label)
+            };
+          });
+          const want = fs.getAttribute("data-correct");
+
+          // Harden shuffle: retry until all displayed options are unique.
+          // This prevents repeated options from being produced by shuffle operations.
+          let tries = 0;
+          do {
+            shuffleArray(optionRows);
+            tries++;
+            if (tries > 12) break;
+          } while (new Set(optionRows.map(function (row) { return row.rawText; })).size !== optionRows.length);
+
+          optionRows.forEach(function (row, optionIdx) {
+            const letter = String.fromCharCode(65 + optionIdx);
+            const input = row.label.querySelector('input[type="radio"]');
+            if (input) input.value = String.fromCharCode(97 + optionIdx);
+            row.label.lastChild.textContent = " " + letter + ") " + row.rawText;
+            fs.appendChild(row.label);
+          });
+
+          const newCorrectIdx = optionRows.findIndex(function (row) {
+            return row.value === want;
+          });
+          if (newCorrectIdx >= 0) {
+            fs.setAttribute("data-correct", String.fromCharCode(97 + newCorrectIdx));
+          }
+
+          form.insertBefore(fs, actions);
+          const qNum = fs.querySelector(".q-num");
+          if (qNum) qNum.textContent = "Question " + (idx + 1);
+        });
+      }
+
+      function formatElapsed(ms) {
+        const totalSeconds = Math.floor(ms / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+      }
+
+      function updateTimer() {
+        if (!timerStarted) return;
+        const elapsed = Date.now() - timerStartMs;
+        const clamped = Math.min(elapsed, MAX_TIME_MS);
+        timerEl.textContent = formatElapsed(clamped);
+
+        if (elapsed >= MAX_TIME_MS && !timeUpHandled) {
+          timeUpHandled = true;
+          timerStarted = false;
+          if (timerInterval !== null) {
+            window.clearInterval(timerInterval);
+            timerInterval = null;
+          }
+
+          const answered = form.querySelectorAll('fieldset[data-correct] input[type="radio"]:checked').length;
+          if (answered < fieldsets.length) {
+            timeoutOverlay.classList.add("visible");
+          }
+        }
+      }
+
+      function startTimer() {
+        if (timerStarted) return;
+        timerStarted = true;
+        timeUpHandled = false;
+        timerStartMs = Date.now();
+        updateTimer();
+        timerInterval = window.setInterval(updateTimer, 1000);
+      }
+
+      function resetTimer() {
+        timerStarted = false;
+        timeUpHandled = false;
+        if (timerInterval !== null) {
+          window.clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerEl.textContent = "00:00";
+      }
+
+      shuffleQuestionsOnLoad();
+
+      function showInstantFeedback(fieldset, selectedValue) {
+        const want = fieldset.getAttribute("data-correct");
+        const ok = selectedValue === want;
+        let feedback = fieldset.querySelector(".instant-feedback");
+        const labels = fieldset.querySelectorAll("label");
+
+        labels.forEach(function (label) {
+          label.classList.remove("correct-highlight");
+        });
+
+        const correctInput = fieldset.querySelector('input[value="' + want + '"]');
+        if (correctInput && correctInput.parentElement) {
+          correctInput.parentElement.classList.add("correct-highlight");
+        }
+
+        if (!feedback) {
+          feedback = document.createElement("p");
+          feedback.className = "instant-feedback";
+          fieldset.appendChild(feedback);
+        }
+
+        feedback.className = "instant-feedback " + (ok ? "ok" : "bad");
+        feedback.textContent = ok
+          ? "Correct."
+          : "Incorrect. Correct answer: " + want.toUpperCase() + ".";
+      }
+
+      form.addEventListener("change", function (event) {
+        const input = event.target;
+        if (!input || input.type !== "radio") return;
+        startTimer();
+        const fieldset = input.closest("fieldset[data-correct]");
+        if (!fieldset) return;
+        showInstantFeedback(fieldset, input.value);
+      });
+
+      toggleStudyBtn.addEventListener("click", function () {
+        const hidden = layout.classList.toggle("study-hidden");
+        toggleStudyBtn.textContent = hidden ? "Show study guide" : "Hide study guide";
+        toggleStudyBtn.setAttribute("aria-pressed", hidden ? "true" : "false");
+      });
+
+      document.getElementById("check").addEventListener("click", function () {
+        if (timeoutOverlay.classList.contains("visible")) return;
+        let correct = 0;
+        let html = "";
+
+        fieldsets.forEach(function (fs, i) {
+          const picked = fs.querySelector('input[type="radio"]:checked');
+          const want = fs.getAttribute("data-correct");
+          const ok = picked && picked.value === want;
+          if (ok) correct++;
+
+          html +=
+            '<div class="item-result ' + (ok ? "ok" : "bad") + '">' +
+            "<strong>Question " +
+            (i + 1) +
+            ":</strong> " +
+            (ok ? "Correct." : (picked ? "Incorrect." : "No answer selected.")) +
+            (!ok ? " Correct answer: <strong>" + want.toUpperCase() + "</strong>." : "") +
+            "</div>";
+        });
+
+        result.innerHTML =
+          '<div class="score">Score: ' +
+          correct +
+          " / " +
+          fieldsets.length +
+          "</div>" +
+          '<p class="detail">Review each item below.</p>' +
+          html;
+        result.classList.add("visible");
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("reset").addEventListener("click", function () {
+        form.querySelectorAll(".instant-feedback").forEach(function (node) {
+          node.remove();
+        });
+        form.querySelectorAll("label.correct-highlight").forEach(function (node) {
+          node.classList.remove("correct-highlight");
+        });
+        result.classList.remove("visible");
+        result.innerHTML = "";
+        resetTimer();
+      });
+
+      retakeBtn.addEventListener("click", function () {
+        window.location.reload();
+      });
+    })();
+  </script>
+</body>
+</html>
+
